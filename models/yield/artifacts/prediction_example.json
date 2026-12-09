@@ -1,0 +1,18 @@
+{
+  "algorithm": "XGBoost",
+  "crop": "Maize",
+  "season": "Kharif",
+  "crop_year_start": 2020,
+  "features": {
+    "district": "Bagalkot",
+    "tmin_c": 22.184406762413264,
+    "tmax_c": 29.59919682119237,
+    "oni_mjj_jja": -0.295,
+    "yield_lag2_t_ha": 4.17,
+    "rain_jun_jul_mm": 284.81183150288103,
+    "rain_aug_sep_mm": 311.8609036809023,
+    "longest_dry_spell_days": 5.0
+  },
+  "predicted_yield_t_ha": 3.945744037628174,
+  "actual_yield_t_ha": 4.5
+}

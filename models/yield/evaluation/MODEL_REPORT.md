@@ -78,6 +78,6 @@ Soil lowered pooled MAE by about 1%, with improvements in two of four years. The
 
 ## Reproduce the prediction demonstration
 
-The rainfall notebook's final output links the results ZIP. In its rain_timing directory, yield_demo.json records the sample inputs, predicted yield and observed yield. The notebook reloads the fitted pipeline and checks that its prediction matches the original. The yield_predictions.csv file contains district-year predictions and residuals for all five methods.
+Download the [results ZIP](weather_results.zip) from this folder. In its rain_timing directory, yield_demo.json records the sample inputs, predicted yield and observed yield. The notebook reloads the fitted pipeline and checks that its prediction matches the original. The yield_predictions.csv file contains district-year predictions and residuals for all five methods.
 
 [Executed rainfall experiment](https://colab.research.google.com/drive/1-5ZJd6TtbvD_UH9ABzLH-kV5-M4p6sbn) · [Executed soil experiment](https://colab.research.google.com/drive/1JTz4BQm8iDCaOb8eSR3clKuMGSLkEkL4)
