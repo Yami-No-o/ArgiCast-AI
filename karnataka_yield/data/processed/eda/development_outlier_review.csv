@@ -1,0 +1,15 @@
+district,crop,season,year,yield_kg_ha,estimate_status,low,high,iqr_flag,recorded_zero
+Chamarajanagara,Jowar,Rabi,2007,2040.0,unspecified_archive,-540.0,1910.0,True,False
+Chitradurga,Rice,Rabi,2004,4130.0,unspecified_archive,580.0,4027.5,True,False
+Davanagere,Arhar/Tur,Kharif,2007,1540.0,unspecified_archive,-560.0,1470.0,True,False
+Hassan,Rice,Rabi,2004,4110.0,unspecified_archive,580.0,4027.5,True,False
+Haveri,Bajra,Kharif,2009,0.0,unspecified_archive,-710.0,2020.0,False,True
+Mandya,Rice,Rabi,2004,4140.0,unspecified_archive,580.0,4027.5,True,False
+Shivamogga,Sunflower,Rabi,2005,2029.9999999999998,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2006,2290.0,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2007,2350.0,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2009,1850.0,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2010,1910.0,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2011,2090.0,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2012,1740.0,unspecified_archive,-660.0,1720.0,True,False
+Shivamogga,Sunflower,Rabi,2013,2300.0,unspecified_archive,-660.0,1720.0,True,False

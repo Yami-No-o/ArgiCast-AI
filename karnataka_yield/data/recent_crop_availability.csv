@@ -1,0 +1,71 @@
+crop,season,year,source_rows,observed_yields,districts_reporting_yield,major_districts_by_reported_production
+Arhar/Tur,Kharif,2023,28,27,27,Kalaburagi | Vijayapura | Bidar
+Arhar/Tur,Kharif,2024,29,29,29,Vijayapura | Kalaburagi | Bidar
+Bajra,Kharif,2023,27,27,27,Raichur | Koppal | Bagalkote
+Bajra,Kharif,2024,27,27,27,Koppal | Bagalkote | Vijayapura
+Castor seed,Kharif,2023,25,25,25,Koppal | Tumakuru | Chitradurga
+Castor seed,Kharif,2024,21,21,21,Chitradurga | Tumakuru | Raichur
+Cotton(lint),Kharif,2023,27,27,27,Yadgir | Raichur | Kalaburagi
+Cotton(lint),Kharif,2024,26,26,26,Yadgir | Raichur | Kalaburagi
+Gram,Rabi,2023,25,25,25,Dharwad | Belagavi | Gadag
+Gram,Rabi,2024,25,25,25,Dharwad | Gadag | Belagavi
+Groundnut,Kharif,2023,29,29,29,Chitradurga | Tumakuru | Vijayanagara
+Groundnut,Kharif,2024,29,29,29,Chitradurga | Tumakuru | Vijayanagara
+Groundnut,Rabi,2023,27,27,27,Koppal | Vijayanagara | Bagalkote
+Groundnut,Rabi,2024,27,27,27,Koppal | Bagalkote | Yadgir
+Groundnut,Summer,2023,23,23,23,Vijayanagara | Belagavi | Bagalkote
+Groundnut,Summer,2024,25,25,25,Vijayanagara | Gadag | Bagalkote
+Jowar,Kharif,2023,28,28,28,Raichur | Ballari | Belagavi
+Jowar,Kharif,2024,27,27,27,Raichur | Vijayanagara | Ballari
+Jowar,Rabi,2023,27,27,27,Belagavi | Haveri | Raichur
+Jowar,Rabi,2024,26,26,26,Belagavi | Raichur | Haveri
+Linseed,Rabi,2023,15,0,0,
+Maize,Kharif,2023,30,30,30,Haveri | Vijayanagara | Belagavi
+Maize,Kharif,2024,30,30,30,Haveri | Belagavi | Vijayanagara
+Maize,Rabi,2023,28,28,28,Belagavi | Haveri | Koppal
+Maize,Rabi,2024,29,29,29,Belagavi | Haveri | Koppal
+Maize,Summer,2023,27,27,27,Haveri | Belagavi | Bagalkote
+Maize,Summer,2024,27,27,27,Belagavi | Bagalkote | Haveri
+Moong(Green Gram),Kharif,2023,29,29,29,Kalaburagi | Dharwad | Gadag
+Moong(Green Gram),Kharif,2024,27,27,27,Dharwad | Gadag | Belagavi
+Moong(Green Gram),Rabi,2023,22,22,22,Haveri | Dharwad | Uttara Kannada
+Moong(Green Gram),Rabi,2024,21,21,21,Haveri | Dharwad | Uttara Kannada
+Niger seed,Kharif,2023,22,22,22,Bidar | Belagavi | Vijayanagara
+Niger seed,Kharif,2024,23,23,23,Bidar | Vijayanagara | Kalaburagi
+Other Pulses,Kharif,2023,30,30,30,Mandya | Mysuru | Hassan
+Other Pulses,Kharif,2024,30,30,30,Mysuru | Mandya | Tumakuru
+Other Pulses,Rabi,2023,29,29,29,Mysuru | Haveri | Mandya
+Other Pulses,Rabi,2024,29,29,29,Haveri | Mysuru | Mandya
+Ragi,Kharif,2023,29,29,29,Tumakuru | Bengaluru Rural | Bengaluru South
+Ragi,Kharif,2024,28,28,28,Tumakuru | Mysuru | Bengaluru Rural
+Rapeseed &Mustard,Rabi,2023,12,0,0,
+Rice,Kharif,2023,31,31,31,Raichur | Ballari | Yadgir
+Rice,Kharif,2024,31,31,31,Raichur | Ballari | Yadgir
+Rice,Rabi,2023,28,28,28,Raichur | Vijayanagara | Udupi
+Rice,Rabi,2024,28,28,28,Raichur | Yadgir | Koppal
+Rice,Summer,2023,26,26,26,Davanagere | Haveri | Ballari
+Rice,Summer,2024,28,28,28,Ballari | Davanagere | Koppal
+Safflower,Rabi,2023,22,21,21,Bidar | Gadag | Kalaburagi
+Safflower,Rabi,2024,21,21,21,Bidar | Gadag | Dharwad
+Sesamum,Kharif,2023,27,27,27,Mandya | Koppal | Hassan
+Sesamum,Kharif,2024,27,27,27,Koppal | Mandya | Chamarajanagar
+Small millets,Kharif,2023,27,27,27,Chitradurga | Ballari | Koppal
+Small millets,Kharif,2024,26,26,26,Chitradurga | Koppal | Chikkamagaluru
+Soyabean,Kharif,2023,27,27,27,Bidar | Belagavi | Kalaburagi
+Soyabean,Kharif,2024,28,28,28,Bidar | Belagavi | Dharwad
+Sugarcane,Kharif,2023,30,30,30,Belagavi | Bagalkote | Vijayapura
+Sugarcane,Kharif,2024,30,30,30,Belagavi | Bagalkote | Vijayapura
+Sunflower,Kharif,2023,27,27,27,Chamarajanagar | Raichur | Koppal
+Sunflower,Kharif,2024,25,25,25,Chamarajanagar | Bagalkote | Chitradurga
+Sunflower,Rabi,2023,25,25,25,Haveri | Vijayanagara | Koppal
+Sunflower,Rabi,2024,25,25,25,Haveri | Belagavi | Gadag
+Sunflower,Summer,2023,15,15,15,Bagalkote | Belagavi | Chamarajanagar
+Sunflower,Summer,2024,18,18,18,Bagalkote | Ballari | Chamarajanagar
+Tobacco,Kharif,2023,20,20,20,Mysuru | Hassan | Belagavi
+Tobacco,Kharif,2024,16,16,16,Mysuru | Hassan | Belagavi
+Urad,Kharif,2023,29,29,29,Kalaburagi | Bidar | Mysuru
+Urad,Kharif,2024,29,29,29,Kalaburagi | Belagavi | Bidar
+Urad,Rabi,2023,23,23,23,Udupi | Koppal | Belagavi
+Urad,Rabi,2024,19,19,19,Udupi | Koppal | Belagavi
+Wheat,Rabi,2023,18,18,18,Belagavi | Bagalkote | Vijayapura
+Wheat,Rabi,2024,19,19,19,Belagavi | Bagalkote | Vijayapura

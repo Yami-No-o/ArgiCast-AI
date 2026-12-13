@@ -1,0 +1,22 @@
+{
+  "master_rows": 34968,
+  "master_first_year": 1997,
+  "master_last_year": 2024,
+  "master_districts": 31,
+  "master_crop_labels": 62,
+  "master_rows_missing_metric_target": 1660,
+  "master_metric_yield_zeros": 261,
+  "duplicate_key_rows": 0,
+  "outcome_status_rows": {
+    "unspecified_archive": 33178,
+    "unspecified": 1790
+  },
+  "pilot_unique_district_crop_season_year_rows": 6263,
+  "pilot_stage_rows": 25052,
+  "development_fit_through": 2013,
+  "development_outcome_rows": 3995,
+  "development_yield_zeros": 1,
+  "development_iqr_review_flags": 13,
+  "master_sha256": "9353dada128f326ce8440d2994a6d6a33e537cdcb986abce07c71a635b77832b",
+  "panel_sha256": "c48a7b9a1a1c6286e3d346f6443feb8cc669d3e2325ccebb96517efbb646678a"
+}

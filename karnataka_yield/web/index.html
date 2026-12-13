@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Karnataka Crop Yield</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="./" class="brand" data-i18n="brand">Karnataka Crop Yield</a>
+    <nav class="languages" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-i18n="title">District yield explorer</h1>
+      <p data-i18n="subtitle">Explore district crop yields by season and prediction stage.</p>
+    </div>
+
+    <div class="dashboard">
+      <section class="card controls" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading" data-i18n="inputs">Choose a crop</h2>
+        <form id="yield-form">
+          <div class="field">
+            <label for="stage" data-i18n="stage">Prediction stage</label>
+            <select id="stage" name="stage" required disabled></select>
+          </div>
+          <div class="field paired">
+            <div>
+              <label for="district" data-i18n="district">District</label>
+              <select id="district" name="district" required disabled></select>
+            </div>
+            <div>
+              <label for="season" data-i18n="season">Season</label>
+              <select id="season" name="season" required disabled></select>
+            </div>
+          </div>
+          <div class="field paired">
+            <div>
+              <label for="crop" data-i18n="crop">Crop</label>
+              <select id="crop" name="crop" required disabled></select>
+            </div>
+            <div>
+              <label for="year" data-i18n="year">Crop year</label>
+              <select id="year" name="year" required disabled></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="area" data-i18n="area">Farm area in hectares (optional)</label>
+            <input id="area" name="area" type="number" inputmode="decimal" min="0" step="any" aria-describedby="area-help">
+            <p class="hint" id="area-help" data-i18n="areaHelp">Used to estimate total production from the district yield.</p>
+          </div>
+          <details class="scenario">
+            <summary data-i18n="scenario">Rainfall scenario</summary>
+            <div class="field">
+              <label for="rainfall" data-i18n="rainfall">Change in rainfall (%)</label>
+              <input id="rainfall" name="rainfall" type="number" inputmode="decimal" min="-50" max="50" step="any" aria-describedby="rainfall-help">
+              <p class="hint" id="rainfall-help" data-i18n="rainfallHelp">Enter −20 for 20% less rain. The result depends on the selected model and its inputs.</p>
+            </div>
+          </details>
+          <button class="primary" id="estimate" type="submit" disabled data-i18n="submit">View yield estimate</button>
+          <p id="form-status" class="hint status" role="status" aria-live="polite" data-i18n="loadingCatalog">Loading crop and district coverage…</p>
+        </form>
+      </section>
+
+      <section class="card results" aria-labelledby="results-heading">
+        <h2 id="results-heading" data-i18n="results">Yield estimate</h2>
+        <p id="result-empty" class="empty" data-i18n="empty">Choose a district and season to see the estimate and available records.</p>
+        <div id="result-data" hidden>
+          <p id="result-caption" class="caption"></p>
+          <div class="estimate">
+            <p class="detail-label" id="result-heading-label">Expected district yield</p>
+            <p class="headline-number" id="expected-yield"></p>
+            <p id="result-interval" class="interval" hidden></p>
+          </div>
+          <dl id="result-details" class="result-details"></dl>
+          <div id="result-warnings" class="message" hidden>
+            <h3 data-i18n="warnings">Data and reliability notes</h3>
+            <ul id="warning-list"></ul>
+          </div>
+          <div id="result-explanation" class="explanation" hidden>
+            <h3 data-i18n="explanation">Factors behind the estimate</h3>
+            <ul id="explanation-list"></ul>
+          </div>
+          <p class="hint caveat" data-i18n="scope">The estimate describes a district average. Individual farm yields can vary. Rainfall scenarios are conditional model outputs.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

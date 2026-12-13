@@ -1,0 +1,227 @@
+[
+  {
+    "id": "_id",
+    "type": "int"
+  },
+  {
+    "id": "id",
+    "type": "int4",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "index",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "year",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Year",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "state_name",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "State Name",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "state_code",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "State Code",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "district_name",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "District Name",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "district_code",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "District Code",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "season",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Season",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "crop_category",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Crop Category",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "crop_name",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Crop Name",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "crop_code",
+    "type": "text",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Crop Code",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "area",
+    "type": "numeric",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Area",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "Hectares",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "production",
+    "type": "numeric",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Production",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "Tonnes",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  },
+  {
+    "id": "yield",
+    "type": "int4",
+    "info": {
+      "constant_unit": "",
+      "formula": "",
+      "label": "Yield",
+      "notes": "",
+      "original_derived": "",
+      "type_override": "",
+      "unit_conversion": "",
+      "unit_reference": "",
+      "units": "Kg per Hectare",
+      "variable_parents": "",
+      "visual_exclude": "False"
+    }
+  }
+]

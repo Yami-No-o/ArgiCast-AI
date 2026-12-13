@@ -1,0 +1,30 @@
+{
+  "master_rows": 34968,
+  "master_districts": 31,
+  "master_crop_labels": 62,
+  "latest_master_year": 2024,
+  "metric_target_rows": 33308,
+  "retained_zero_yields": 261,
+  "duplicate_key_rows": 0,
+  "unknown_district_rows": 0,
+  "model_distinct_key_rows": 6263,
+  "staged_rows": 25052,
+  "latest_model_year": 2022,
+  "model_districts": 23,
+  "split_affected_districts": [
+    "Ballari",
+    "Bengaluru Rural",
+    "Chikkaballapura",
+    "Kalaburagi",
+    "Kolar",
+    "Ramanagara",
+    "Vijayanagara",
+    "Yadgir"
+  ],
+  "stage_counts": {
+    "early": 6263,
+    "mid": 6263,
+    "pre_harvest": 6263,
+    "pre_sowing": 6263
+  }
+}

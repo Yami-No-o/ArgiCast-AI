@@ -1,0 +1,110 @@
+crop,season,yield_unit,first_crop_year_start,last_crop_year_start,observed_crop_years,clean_target_rows,zero_target_rows,missing_production_rows,legacy_train_candidate_rows,legacy_train_districts,legacy_train_years,legacy_validation_candidate_rows,legacy_validation_districts,legacy_validation_years,legacy_test_candidate_rows,legacy_test_districts,legacy_test_years,districts_with_labels,direct_kg_ha_conversion,season_label_is_annual
+Arcanut (Processed),Whole Year,Yield (Tonne/Hectare),2002,2022,4,99,0,0,20,20,1,0,0,0,79,28,3,28,True,True
+Arecanut,Whole Year,Yield (Tonne/Hectare),1997,2022,24,522,0,0,273,24,13,89,25,4,79,28,3,29,True,True
+Arhar/Tur,Kharif,Yield (Tonne/Hectare),1997,2022,26,670,0,0,380,28,15,109,28,4,84,30,3,31,True,False
+Atcanut (Raw),Whole Year,Yield (Tonne/Hectare),2002,2002,1,20,0,0,20,20,1,0,0,0,0,0,0,20,True,True
+Bajra,Kharif,Yield (Tonne/Hectare),1997,2022,26,489,1,1,248,25,15,82,28,4,83,30,3,31,True,False
+Bajra,Rabi,Yield (Tonne/Hectare),1998,2022,16,76,0,0,19,6,12,0,0,0,56,25,3,25,True,False
+Bajra,Summer,Yield (Tonne/Hectare),1997,2022,22,115,0,0,31,8,12,19,8,4,36,18,3,28,True,False
+Banana,Whole Year,Yield (Tonne/Hectare),1999,2011,12,333,0,0,333,29,12,0,0,0,0,0,0,29,True,True
+Barley,Kharif,Yield (Tonne/Hectare),2022,2022,1,22,22,0,0,0,0,0,0,0,22,22,1,22,True,False
+Barley,Rabi,Yield (Tonne/Hectare),2022,2022,1,18,18,0,0,0,0,0,0,0,18,18,1,18,True,False
+Barley,Summer,Yield (Tonne/Hectare),2022,2022,1,9,9,0,0,0,0,0,0,0,9,9,1,9,True,False
+Black pepper,Kharif,Yield (Tonne/Hectare),1997,1997,1,8,0,0,0,0,0,0,0,0,0,0,0,8,True,False
+Black pepper,Whole Year,Yield (Tonne/Hectare),1998,2022,25,384,0,0,194,21,15,64,21,4,83,31,3,31,True,True
+Brinjal,Whole Year,Yield (Tonne/Hectare),2002,2003,2,54,0,0,54,27,2,0,0,0,0,0,0,27,True,True
+Cardamom,Whole Year,Yield (Tonne/Hectare),1997,2022,25,238,20,20,103,10,14,38,17,4,54,22,3,24,True,True
+Cashewnut,Whole Year,Yield (Tonne/Hectare),2008,2022,15,351,0,0,133,23,6,87,28,4,83,30,3,31,True,True
+Cashewnut Processed,Whole Year,Yield (Tonne/Hectare),2002,2002,1,21,2,0,21,21,1,0,0,0,0,0,0,21,True,True
+Cashewnut Raw,Whole Year,Yield (Tonne/Hectare),2002,2002,1,21,0,0,21,21,1,0,0,0,0,0,0,21,True,True
+Castor seed,Kharif,Yield (Tonne/Hectare),1998,2022,25,559,0,0,329,27,15,88,24,4,76,28,3,29,True,False
+Citrus Fruit,Whole Year,Yield (Tonne/Hectare),2002,2003,2,52,0,0,52,26,2,0,0,0,0,0,0,26,True,True
+Coconut,Whole Year,Yield (Nuts/Hectare),1998,2022,25,718,0,0,423,30,15,117,30,4,91,31,3,31,False,True
+Coriander,Whole Year,Yield (Tonne/Hectare),1997,2022,26,511,10,10,311,26,15,84,30,4,50,24,3,30,True,True
+Cotton(lint),Kharif,Yield (Bales/Hectare),1998,2022,20,466,0,0,217,25,10,95,26,4,81,29,3,30,False,False
+Cotton(lint),Rabi,Yield (Bales/Hectare),2010,2022,13,181,0,0,50,16,4,37,12,4,61,25,3,27,False,False
+Cotton(lint),Summer,Yield (Bales/Hectare),2012,2015,4,30,0,0,15,9,2,7,7,1,0,0,0,12,False,False
+Cotton(lint),Whole Year,Yield (Bales/Hectare),2005,2009,5,101,0,0,101,21,5,0,0,0,0,0,0,21,False,True
+Cowpea(Lobia),Kharif,Yield (Tonne/Hectare),2010,2022,13,359,1,1,106,27,4,108,30,4,88,31,3,31,True,False
+Cowpea(Lobia),Rabi,Yield (Tonne/Hectare),2010,2022,13,309,7,7,100,28,4,78,24,4,83,30,3,31,True,False
+Cowpea(Lobia),Summer,Yield (Tonne/Hectare),2012,2022,11,243,11,11,44,24,2,82,24,4,68,29,3,31,True,False
+Dry Ginger,Whole Year,Yield (Tonne/Hectare),2020,2022,3,87,0,0,0,0,0,0,0,0,87,31,3,31,True,True
+Dry chillies,Kharif,Yield (Tonne/Hectare),1997,2022,17,426,0,0,197,30,7,104,29,4,62,29,3,31,True,False
+Dry chillies,Rabi,Yield (Tonne/Hectare),1997,2017,13,344,0,0,218,29,8,79,28,3,0,0,0,30,True,False
+Dry chillies,Summer,Yield (Tonne/Hectare),2005,2017,12,302,0,0,202,30,8,76,26,3,0,0,0,30,True,False
+Dry chillies,Whole Year,Yield (Tonne/Hectare),1998,2006,8,215,0,0,188,27,7,0,0,0,0,0,0,27,True,True
+Garlic,Whole Year,Yield (Tonne/Hectare),1997,2022,25,429,0,0,210,23,14,75,27,4,79,28,3,29,True,True
+Ginger,Kharif,Yield (Tonne/Hectare),1997,2004,8,131,0,0,100,20,6,0,0,0,0,0,0,22,True,False
+Ginger,Whole Year,Yield (Tonne/Hectare),2005,2022,18,400,0,0,165,21,9,97,29,4,87,31,3,31,True,True
+Gram,Kharif,Yield (Tonne/Hectare),2006,2009,2,46,0,0,46,26,2,0,0,0,0,0,0,26,True,False
+Gram,Rabi,Yield (Tonne/Hectare),1998,2022,25,626,0,0,365,30,15,101,27,4,82,29,3,31,True,False
+Grapes,Whole Year,Yield (Tonne/Hectare),2002,2003,2,30,0,0,30,18,2,0,0,0,0,0,0,18,True,True
+Groundnut,Kharif,Yield (Tonne/Hectare),1997,2022,26,685,0,0,390,29,15,112,29,4,85,30,3,31,True,False
+Groundnut,Rabi,Yield (Tonne/Hectare),1997,2022,25,415,0,0,330,29,14,8,2,4,30,26,3,31,True,False
+Groundnut,Summer,Yield (Tonne/Hectare),2012,2022,11,262,0,0,47,27,2,89,24,4,77,28,3,30,True,False
+Horse-gram,Kharif,Yield (Tonne/Hectare),1997,2022,26,655,1,1,376,30,15,101,28,4,82,29,3,31,True,False
+Horse-gram,Rabi,Yield (Tonne/Hectare),1997,2022,26,679,0,0,394,29,15,104,26,4,85,29,3,31,True,False
+Horse-gram,Summer,Yield (Tonne/Hectare),2020,2020,1,18,0,0,0,0,0,0,0,0,18,18,1,18,True,False
+Jowar,Kharif,Yield (Tonne/Hectare),1997,2022,26,567,0,0,318,25,15,82,27,4,81,29,3,30,True,False
+Jowar,Rabi,Yield (Tonne/Hectare),1997,2022,26,541,0,0,297,23,15,78,23,4,83,29,3,30,True,False
+Jowar,Summer,Yield (Tonne/Hectare),1997,2020,24,318,0,0,199,21,15,41,13,4,20,20,1,26,True,False
+Linseed,Rabi,Yield (Tonne/Hectare),1998,2022,25,361,16,13,204,18,15,49,19,4,60,27,3,27,True,False
+Maize,Kharif,Yield (Tonne/Hectare),1997,2022,26,692,0,0,392,28,15,113,29,4,87,31,3,31,True,False
+Maize,Rabi,Yield (Tonne/Hectare),1997,2022,26,646,0,0,365,28,15,103,28,4,86,30,3,30,True,False
+Maize,Summer,Yield (Tonne/Hectare),1997,2022,26,652,0,0,378,30,15,104,28,4,81,28,3,31,True,False
+Mango,Whole Year,Yield (Tonne/Hectare),2002,2003,2,54,0,0,54,27,2,0,0,0,0,0,0,27,True,True
+Masoor,Kharif,Yield (Tonne/Hectare),2022,2022,1,17,17,0,0,0,0,0,0,0,17,17,1,17,True,False
+Masoor,Rabi,Yield (Tonne/Hectare),2022,2022,1,9,9,0,0,0,0,0,0,0,9,9,1,9,True,False
+Masoor,Summer,Yield (Tonne/Hectare),2022,2022,1,4,4,0,0,0,0,0,0,0,4,4,1,4,True,False
+Mesta,Kharif,Yield (Bales/Hectare),1999,2004,6,39,0,0,39,10,6,0,0,0,0,0,0,10,False,False
+Mesta,Whole Year,Yield (Bales/Hectare),2005,2022,17,96,28,11,49,9,9,17,11,4,17,13,2,19,False,True
+Moong(Green Gram),Kharif,Yield (Tonne/Hectare),1998,2022,25,602,8,6,350,28,15,97,27,4,79,28,3,31,True,False
+Moong(Green Gram),Rabi,Yield (Tonne/Hectare),1998,2022,25,393,6,6,232,23,15,38,14,4,69,27,3,29,True,False
+Moong(Green Gram),Summer,Yield (Tonne/Hectare),2015,2020,6,67,7,7,0,0,0,36,13,4,17,17,1,25,True,False
+Niger seed,Kharif,Yield (Tonne/Hectare),1998,2022,25,590,13,13,359,26,15,95,27,4,64,26,3,28,True,False
+Onion,Kharif,Yield (Tonne/Hectare),1998,2022,18,446,0,0,198,26,8,99,26,4,77,27,3,27,True,False
+Onion,Rabi,Yield (Tonne/Hectare),1998,2022,18,414,0,0,171,26,8,96,25,4,80,29,3,29,True,False
+Onion,Summer,Yield (Tonne/Hectare),1998,2022,18,383,0,0,165,25,8,86,25,4,70,25,3,28,True,False
+Onion,Whole Year,Yield (Tonne/Hectare),1999,2006,7,175,0,0,175,26,7,0,0,0,0,0,0,26,True,True
+Other Cereals,Kharif,Yield (Tonne/Hectare),2020,2021,2,58,0,0,0,0,0,0,0,0,58,30,2,30,True,False
+Other Cereals,Rabi,Yield (Tonne/Hectare),2020,2021,2,52,0,0,0,0,0,0,0,0,52,27,2,27,True,False
+Other Fresh Fruits,Whole Year,Yield (Tonne/Hectare),2002,2003,2,54,0,0,54,27,2,0,0,0,0,0,0,27,True,True
+Other Kharif pulses,Kharif,Yield (Tonne/Hectare),1999,2022,24,628,1,1,381,30,15,105,30,4,87,31,3,31,True,False
+Other Rabi pulses,Rabi,Yield (Tonne/Hectare),1999,2022,24,566,7,6,366,29,15,71,21,4,81,28,3,31,True,False
+Papaya,Whole Year,Yield (Tonne/Hectare),2002,2002,1,23,0,0,23,23,1,0,0,0,0,0,0,23,True,True
+Peas & beans (Pulses),Kharif,Yield (Tonne/Hectare),1998,2011,4,76,0,0,59,22,3,0,0,0,0,0,0,22,True,False
+Peas & beans (Pulses),Rabi,Yield (Tonne/Hectare),1998,2011,4,60,0,0,49,20,3,0,0,0,0,0,0,20,True,False
+Peas & beans (Pulses),Summer,Yield (Tonne/Hectare),1998,2011,4,57,0,0,47,19,3,0,0,0,0,0,0,20,True,False
+Peas & beans (Pulses),Whole Year,Yield (Tonne/Hectare),2001,2001,1,18,0,0,18,18,1,0,0,0,0,0,0,18,True,True
+Pome Fruit,Whole Year,Yield (Tonne/Hectare),2002,2003,2,52,0,0,52,27,2,0,0,0,0,0,0,27,True,True
+Potato,Kharif,Yield (Tonne/Hectare),1998,2022,18,345,0,0,127,20,8,82,29,4,78,28,3,30,True,False
+Potato,Rabi,Yield (Tonne/Hectare),1998,2022,18,258,0,0,90,13,8,51,17,4,71,26,3,27,True,False
+Potato,Summer,Yield (Tonne/Hectare),1998,2022,18,160,0,0,59,14,8,32,13,4,42,19,3,24,True,False
+Potato,Whole Year,Yield (Tonne/Hectare),1998,2006,8,101,0,0,100,18,7,0,0,0,0,0,0,18,True,True
+Ragi,Kharif,Yield (Tonne/Hectare),1997,2022,26,555,0,0,300,22,15,85,28,4,87,30,3,30,True,False
+Ragi,Rabi,Yield (Tonne/Hectare),1997,2022,26,411,0,0,210,19,15,60,18,4,80,29,3,30,True,False
+Ragi,Summer,Yield (Tonne/Hectare),1997,2022,26,372,0,0,204,17,15,56,15,4,59,23,3,26,True,False
+Rapeseed &Mustard,Kharif,Yield (Tonne/Hectare),1998,2022,14,225,22,22,64,22,4,66,21,4,44,25,3,29,True,False
+Rapeseed &Mustard,Rabi,Yield (Tonne/Hectare),1999,2011,11,199,3,3,199,27,11,0,0,0,0,0,0,27,True,False
+Rice,Kharif,Yield (Tonne/Hectare),1997,2022,26,740,0,0,423,30,15,119,30,4,91,31,3,31,True,False
+Rice,Rabi,Yield (Tonne/Hectare),1997,2022,26,343,0,0,204,25,15,54,17,4,38,26,3,30,True,False
+Rice,Summer,Yield (Tonne/Hectare),1997,2022,26,671,0,0,384,29,15,104,27,4,87,31,3,31,True,False
+Safflower,Rabi,Yield (Tonne/Hectare),1998,2022,25,414,1,1,223,18,15,63,23,4,74,27,3,29,True,False
+Sannhamp,Kharif,Yield (Tonne/Hectare),2020,2022,3,77,0,0,0,0,0,0,0,0,77,29,3,29,True,False
+Sannhamp,Whole Year,Yield (Tonne/Hectare),1999,2019,21,127,17,14,63,16,15,33,21,4,0,0,0,27,True,True
+Sesamum,Kharif,Yield (Tonne/Hectare),1998,2022,25,659,2,2,387,29,15,108,29,4,85,29,3,31,True,False
+Small millets,Kharif,Yield (Tonne/Hectare),1999,2022,23,506,2,1,287,26,14,86,28,4,85,31,3,31,True,False
+Soyabean,Kharif,Yield (Tonne/Hectare),1998,2022,25,350,0,0,165,21,15,54,25,4,80,28,3,28,True,False
+Sugarcane,Whole Year,Yield (Tonne/Hectare),1997,2022,24,623,0,0,357,29,14,102,29,4,90,31,3,31,True,True
+Sunflower,Kharif,Yield (Tonne/Hectare),1998,2022,25,611,1,1,363,28,15,97,27,4,78,27,3,29,True,False
+Sunflower,Rabi,Yield (Tonne/Hectare),1998,2022,25,538,1,1,339,27,15,70,20,4,66,27,3,28,True,False
+Sunflower,Summer,Yield (Tonne/Hectare),1998,2022,25,474,0,0,316,27,15,48,15,4,59,24,3,28,True,False
+Sweet potato,Whole Year,Yield (Tonne/Hectare),1999,2022,23,385,0,0,205,25,14,72,28,4,67,27,3,30,True,True
+Tapioca,Whole Year,Yield (Tonne/Hectare),1999,2022,23,261,0,0,112,13,14,50,22,4,67,30,3,30,True,True
+Tobacco,Whole Year,Yield (Tonne/Hectare),1999,2022,22,354,0,0,202,21,14,48,27,3,67,28,3,31,True,True
+Tomato,Whole Year,Yield (Tonne/Hectare),2002,2003,2,50,0,0,50,25,2,0,0,0,0,0,0,25,True,True
+Turmeric,Whole Year,Yield (Tonne/Hectare),1997,2022,26,562,1,0,304,28,15,83,28,4,90,31,3,31,True,True
+Urad,Kharif,Yield (Tonne/Hectare),1999,2022,24,536,7,7,315,27,15,91,28,4,81,29,3,31,True,False
+Urad,Rabi,Yield (Tonne/Hectare),1999,2022,24,335,4,4,203,20,15,35,13,4,66,26,3,29,True,False
+Urad,Summer,Yield (Tonne/Hectare),2015,2020,6,62,1,1,0,0,0,38,12,4,13,13,1,18,True,False
+Wheat,Rabi,Yield (Tonne/Hectare),1997,2022,26,435,0,0,223,20,15,70,27,4,75,28,3,30,True,False
