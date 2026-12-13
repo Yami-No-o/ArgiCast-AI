@@ -166,7 +166,11 @@ function refreshOptions() {
   setOptions('crop', unique(seasonGroups.map(group => group.crop)));
   const cropGroups = seasonGroups.filter(group => group.crop === byId('crop').value);
   const years = unique(cropGroups.flatMap(group => group.years)).sort((a, b) => b - a);
+  const previousYear = byId('year').value;
   setOptions('year', years, yearLabel);
+  if (!years.includes(Number(previousYear)) && years.includes(currentCropYear)) {
+    byId('year').value = String(currentCropYear);
+  }
   const planningHint = byId('year-planning-hint');
   planningHint.hidden = !scenarioYears.has(Number(byId('year').value));
   planningHint.textContent = t('planningHint');
