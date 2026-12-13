@@ -44,7 +44,10 @@ python -m karnataka_yield.check_recent --inputs karnataka_yield/data/processed/i
 
 ## API and farmer dashboard
 
+Download [the fitted benchmark ZIP](karnataka_yield_benchmark.zip) and extract it into `karnataka_yield/benchmark/`. Each of the four stage directories in the archive contains `model.joblib` and `metadata.json`, and the archive also includes the evaluation tables.
+
 ```bash
+python -m zipfile -e karnataka_yield/karnataka_yield_benchmark.zip karnataka_yield/benchmark
 python -m uvicorn karnataka_yield.api:app --host 127.0.0.1 --port 8000
 ```
 

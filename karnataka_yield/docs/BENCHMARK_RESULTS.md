@@ -13,4 +13,4 @@ The five-year rolling historical mean had a test MAE of **265.37 kg/ha** and the
 
 The original maize model was independently checked against 42 newly sourced district yields for 2023–24 and 2024–25. It had pooled MAE of **743 kg/ha** compared with **732 kg/ha** for two-year persistence. The source gives no per-row final/provisional designation. [Detailed older-model check](legacy_maize_recent_check.md)
 
-The executed notebook retains the metric outputs. The original hosted runtime has disconnected. The reproducible notebook and source are included here so the four-stage model archive and detailed tables can be regenerated in Colab. [Executed benchmark](https://colab.research.google.com/drive/1LDaMHRhyfVfJsxm3yyU3vHHB3Vltq0q_)
+The [fitted benchmark archive](../karnataka_yield_benchmark.zip) contains the four model bundles and the detailed evaluation tables from the Colab rerun. Its SHA-256 digest is `83ab9414a7e7fd81cb1b9d3a74bbffbbc92297920b0affceb0cb1bb6f0910f77`. The reproducible notebook and source can regenerate these artifacts. [Executed benchmark](https://colab.research.google.com/drive/1LDaMHRhyfVfJsxm3yyU3vHHB3Vltq0q_)
