@@ -16,6 +16,10 @@ const copy = {
     requestError: 'The estimate could not be retrieved. Check the selections and try again.',
     results: 'Yield estimate', empty: 'Choose a district and season to see the estimate and available records.',
     expected: 'Expected district yield', benchmark: 'Historical district reference',
+    planning: 'Planning scenario', currentPlanning: 'Current year scenario',
+    planningYield: 'District yield under planning assumptions',
+    planningHint: 'Current and future scenarios use historical inputs to fill data gaps.',
+    planningNote: 'Use this estimate for planning under the assumptions below. Weather and yield can differ from these assumptions.',
     noEstimate: 'Estimate unavailable', unavailable: 'Unavailable', nominal: 'nominal',
     interval: 'Prediction interval', total: 'Estimated farm production',
     historical: 'Historical district median', recorded: 'Recorded yield',
@@ -40,6 +44,10 @@ const copy = {
     requestError: 'ಅಂದಾಜನ್ನು ಪಡೆಯಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಆಯ್ಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     results: 'ಇಳುವರಿ ಅಂದಾಜು', empty: 'ಅಂದಾಜು ಮತ್ತು ಲಭ್ಯವಿರುವ ದಾಖಲೆಗಳನ್ನು ನೋಡಲು ಜಿಲ್ಲೆ ಮತ್ತು ಋತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
     expected: 'ಜಿಲ್ಲೆಯ ನಿರೀಕ್ಷಿತ ಇಳುವರಿ', benchmark: 'ಜಿಲ್ಲೆಯ ಹಿಂದಿನ ಇಳುವರಿಯ ಆಧಾರ',
+    planning: 'ಯೋಜನಾ ಸನ್ನಿವೇಶ', currentPlanning: 'ಪ್ರಸಕ್ತ ವರ್ಷದ ಸನ್ನಿವೇಶ',
+    planningYield: 'ಯೋಜನಾ ಊಹೆಗಳ ಆಧಾರದ ಮೇಲೆ ಜಿಲ್ಲೆಯ ಇಳುವರಿ',
+    planningHint: 'ಪ್ರಸಕ್ತ ಮತ್ತು ಮುಂದಿನ ವರ್ಷಗಳಿಗೆ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲದ ಕಡೆ ಹಿಂದಿನ ದಾಖಲೆಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.',
+    planningNote: 'ಕೆಳಗಿನ ಊಹೆಗಳ ಆಧಾರದ ಮೇಲೆ ಯೋಜನೆ ರೂಪಿಸಲು ಈ ಅಂದಾಜನ್ನು ಬಳಸಿ. ನಿಜವಾದ ಹವಾಮಾನ ಮತ್ತು ಇಳುವರಿ ಬದಲಾಗಬಹುದು.',
     noEstimate: 'ಅಂದಾಜು ಲಭ್ಯವಿಲ್ಲ', unavailable: 'ಲಭ್ಯವಿಲ್ಲ', nominal: 'ಗುರಿ ವ್ಯಾಪ್ತಿ',
     interval: 'ಅಂದಾಜಿನ ವ್ಯಾಪ್ತಿ', total: 'ಜಮೀನಿನ ಅಂದಾಜು ಒಟ್ಟು ಉತ್ಪಾದನೆ',
     historical: 'ಜಿಲ್ಲೆಯ ಹಿಂದಿನ ಇಳುವರಿಯ ಮಧ್ಯಕ', recorded: 'ದಾಖಲಾದ ಇಳುವರಿ',
@@ -67,6 +75,7 @@ const seasons = {
 
 const statusLabels = {
   'District archive': 'ಜಿಲ್ಲೆಯ ದಾಖಲೆ', 'Some inputs imputed': 'ಕೆಲವು ಒಳಾಂಶಗಳನ್ನು ಅಂದಾಜಿಸಲಾಗಿದೆ',
+  'Archived scenario': 'ಹಿಂದಿನ ದಾಖಲೆಗಳನ್ನು ಆಧರಿಸಿದ ಸನ್ನಿವೇಶ',
   'Historical reference': 'ಹಿಂದಿನ ದಾಖಲೆಗಳ ಆಧಾರ', limited: 'ಸೀಮಿತ', evaluated: 'ಮೌಲ್ಯಮಾಪನ ಮಾಡಲಾಗಿದೆ',
 };
 
@@ -103,6 +112,8 @@ const byId = id => document.getElementById(id);
 const canonical = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, '');
 let language = 'en';
 let catalog = [];
+let scenarioYears = new Set();
+let currentCropYear = null;
 let result = null;
 let statusKey = 'loadingCatalog';
 let request = 0;
@@ -118,6 +129,13 @@ function label(kind, value) {
 
 function cropYear(start) {
   return String(start) + '–' + String(Number(start) + 1).slice(-2);
+}
+
+function yearLabel(start) {
+  const year = Number(start);
+  if (!scenarioYears.has(year)) return cropYear(year);
+  const kind = year === currentCropYear ? 'currentPlanning' : 'planning';
+  return cropYear(year) + ' · ' + t(kind);
 }
 
 function unique(values) {
@@ -148,7 +166,10 @@ function refreshOptions() {
   setOptions('crop', unique(seasonGroups.map(group => group.crop)));
   const cropGroups = seasonGroups.filter(group => group.crop === byId('crop').value);
   const years = unique(cropGroups.flatMap(group => group.years)).sort((a, b) => b - a);
-  setOptions('year', years, cropYear);
+  setOptions('year', years, yearLabel);
+  const planningHint = byId('year-planning-hint');
+  planningHint.hidden = !scenarioYears.has(Number(byId('year').value));
+  planningHint.textContent = t('planningHint');
   byId('estimate').disabled = busy || !years.length;
 }
 
@@ -189,13 +210,17 @@ function renderResult() {
   if (!result) return;
 
   const {inputs, data} = result;
+  const planning = data.prediction_context === 'planning_scenario';
   byId('result-caption').textContent = [
     label('district', inputs.district), label('crop', inputs.crop),
-    label('season', inputs.season), cropYear(inputs.year), label('stage', inputs.stage),
+    label('season', inputs.season), planning ? yearLabel(inputs.year) : cropYear(inputs.year),
+    label('stage', inputs.stage),
   ].join(' · ');
-  byId('result-heading-label').textContent = t(
-    data.prediction_method === 'district_historical_median' ? 'benchmark' : 'expected',
-  );
+  const historical = data.prediction_method === 'district_historical_median';
+  byId('result-heading-label').textContent = t(historical ? 'benchmark' : planning ? 'planningYield' : 'expected');
+  const planningNote = byId('result-planning-note');
+  planningNote.hidden = !planning;
+  planningNote.textContent = t('planningNote');
   byId('expected-yield').textContent = hasNumber(data.expected_kg_ha) ? amount(data.expected_kg_ha) : t('noEstimate');
 
   const interval = byId('result-interval');
@@ -243,6 +268,8 @@ async function loadCatalog() {
     if (!response.ok) throw new Error('Catalog request failed');
     const data = await response.json();
     catalog = data.stages.filter(item => item.groups.length);
+    scenarioYears = new Set(data.scenario_years ?? []);
+    currentCropYear = data.current_crop_year ?? null;
     refreshOptions();
     setStatus(catalog.length ? '' : 'noCoverage');
   } catch {

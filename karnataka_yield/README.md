@@ -53,6 +53,8 @@ python -m uvicorn karnataka_yield.api:app --host 127.0.0.1 --port 8000
 
 Open `http://127.0.0.1:8000/` for the bilingual interface or `/docs` for the API schema. The backend reads archived district inputs for the selected crop, year and stage. A stage without fitted artifacts displays the historical median as a reference and leaves the calibrated range unavailable. The area field is used only for the production calculation. The rainfall scenario changes the rainfall amount while holding other model inputs fixed.
 
+The crop-year menu also offers planning scenarios for the current crop year and the following two seasons for supported districts and crops. These use a representative archived weather window and earlier district yields. If the two-year yield input is missing, the scenario uses the mean of up to five earlier available yields. Planning scenarios leave recorded yield and the calibrated interval blank.
+
 ## Release conditions
 
 Treat the current comparison as retrospective research. Before farmer-facing deployment, confirm recent final district labels and issue dates, validate more genuinely unseen seasons, audit each crop's cutoffs locally, and review uncertainty and baseline performance by crop and region. See [limitations and next evidence](docs/METHODS.md#deployment-evidence).

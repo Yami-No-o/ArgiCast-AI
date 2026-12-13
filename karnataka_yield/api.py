@@ -1,5 +1,6 @@
 """District-level research demo backed by a frozen input and model snapshot."""
 from functools import lru_cache
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import os
 from typing import Literal
@@ -10,12 +11,23 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import modeling
+from .catalog import CALENDARS, STAGES
 
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("KARNATAKA_YIELD_DATA", HERE / "data/processed"))
 MODELS = Path(os.environ.get("KARNATAKA_YIELD_MODELS", HERE / "benchmark"))
 app = FastAPI(title="Karnataka district crop yield", version="0.1.0")
 SCOPE = "District averages from archived inputs. Field-level yields and agronomic decisions require local evidence."
+
+
+def current_crop_year():
+    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    return today.year - int(today.month < 6)
+
+
+def scenario_years():
+    current = current_crop_year()
+    return range(max(2025, current - 1), current + 3)
 
 
 class Request(BaseModel):
@@ -39,20 +51,22 @@ def historical_labels():
     return pd.read_csv(DATA / "master_yield.csv").query("model_eligible")
 
 
-@lru_cache(maxsize=1)
-def catalog_data():
+@lru_cache(maxsize=2)
+def catalog_data(planning_years):
     result = []
     for stage, frame in inputs().groupby("stage", sort=False):
         groups = []
         for (district, crop, season), batch in frame.groupby(["district", "crop", "season"]):
-            groups.append(dict(district=district, crop=crop, season=season, years=sorted(map(int, batch.year))))
+            archived = set(map(int, batch.year))
+            years = archived | set(planning_years) if max(archived) >= 2020 else archived
+            groups.append(dict(district=district, crop=crop, season=season, years=sorted(years)))
         result.append({"stage": stage, "groups": groups})
-    return {"stages": result, "observational_scope": SCOPE}
+    return {"stages": result, "scenario_years": list(planning_years), "observational_scope": SCOPE}
 
 
 @app.get("/catalog")
 def catalog():
-    return catalog_data()
+    return {**catalog_data(tuple(scenario_years())), "current_crop_year": current_crop_year()}
 
 
 @app.get("/health")
@@ -76,7 +90,7 @@ FEATURE_LABELS = {
     "lag2_yield_kg_ha": "district yield two years ago",
     "rolling3_yield_kg_ha": "three-year historical yield average",
     "rolling5_yield_kg_ha": "five-year historical yield average",
-    "weather_rain_mm": "observed rainfall",
+    "weather_rain_mm": "rainfall total",
     "weather_rain_mm_anomaly": "rainfall departure from the historical mean",
     "weather_longest_dry_days": "longest dry spell",
     "weather_longest_wet_days": "longest wet spell",
@@ -88,14 +102,41 @@ FEATURE_LABELS = {
 }
 
 
+def planning_inputs(request, archived, labels):
+    """Build a what-if forecast using one typical archived weather window."""
+    if request.year not in scenario_years() or archived.empty or archived.year.max() < 2020:
+        raise HTTPException(404, "No supported district, crop, stage and year matches this request.")
+    # Use the complete weather window nearest the median rainfall among the latest
+    # ten available windows. Keep dry spells, wet days and temperatures together.
+    windows = archived.loc[archived.year.lt(request.year)].nlargest(10, "year")
+    if windows.empty:
+        raise HTTPException(422, "There is no prior weather window for this scenario.")
+    rain = windows.weather_rain_mm
+    representative = windows.loc[(rain - rain.median()).abs().idxmin()] if rain.notna().any() else windows.iloc[0]
+    row = representative.to_dict()
+    expected_lag = request.year - 2
+    exact = labels.loc[labels.year.eq(expected_lag), "yield_kg_ha"]
+    row.update(year=request.year, yield_kg_ha=None, estimate_status=None)
+    for size, field in [(3, "rolling3_yield_kg_ha"), (5, "rolling5_yield_kg_ha")]:
+        recent = labels.loc[labels.year.le(expected_lag)].nlargest(size, "year")
+        row[field] = float(recent.yield_kg_ha.mean())
+    row["lag2_yield_kg_ha"] = float(exact.iloc[0]) if len(exact) else row["rolling5_yield_kg_ha"]
+    pre, sowing, *later = CALENDARS[(request.season, request.crop)]
+    day = dict(zip(STAGES, [pre, *later]))[request.stage]
+    cutoff_year = request.year + int(day < sowing and day[:2] in ("01", "02"))
+    row["issue_date"] = f"{cutoff_year}-{day}"
+    return row, int(representative.year), bool(len(exact))
+
+
 @app.post("/predict")
 def prediction(request: Request):
     frame = inputs()
-    keys = request.model_dump(include={"district", "crop", "season", "year", "stage"})
-    matches = frame.loc[frame[list(keys)].eq(pd.Series(keys)).all(axis=1)]
-    if len(matches) != 1:
+    keys = request.model_dump(include={"district", "crop", "season", "stage"})
+    archived = frame.loc[frame[list(keys)].eq(pd.Series(keys)).all(axis=1)]
+    matches = archived.loc[archived.year.eq(request.year)]
+    is_scenario = matches.empty
+    if archived.empty or (is_scenario and request.year not in scenario_years()):
         raise HTTPException(404, "No supported district, crop, stage and year matches this request.")
-    row = matches.iloc[0].to_dict()
     history = historical_labels()
     subset = history.loc[
         history.district.eq(request.district) & history.crop.eq(request.crop)
@@ -106,11 +147,22 @@ def prediction(request: Request):
         raise HTTPException(422, "A historical comparison is unavailable for this combination.")
 
     warnings = []
-    if row["estimate_status"] == "unspecified":
-        warnings.append("The source publishes this recorded yield without marking it final or provisional.")
-    explanation = [f"Recorded district yield two crop years earlier was {row['lag2_yield_kg_ha']:,.0f} kg/ha."]
-    if pd.notna(row.get("weather_rain_mm")):
-        explanation.append(f"The archived weather window contains {row['weather_rain_mm']:,.0f} mm of rain.")
+    explanation = []
+    if is_scenario:
+        row, weather_year, has_exact_lag = planning_inputs(request, archived, subset)
+        warnings.append("Planning scenario. This estimate uses archived inputs. It has no live weather forecast or calibrated prediction interval.")
+        if not has_exact_lag:
+            warnings.append("The model's two-year yield input uses the mean of up to five available earlier yields.")
+        if request.stage != "pre_sowing":
+            explanation.append(f"The weather scenario uses the crop-year {weather_year} window closest to typical rainfall among recent archived windows.")
+        explanation.append(f"The scenario uses {row['lag2_yield_kg_ha']:,.0f} kg/ha for the two-year yield input.")
+    else:
+        row = matches.iloc[0].to_dict()
+        if row["estimate_status"] == "unspecified":
+            warnings.append("The source publishes this recorded yield without marking it final or provisional.")
+        explanation.append(f"Recorded district yield two crop years earlier was {row['lag2_yield_kg_ha']:,.0f} kg/ha.")
+        if pd.notna(row.get("weather_rain_mm")):
+            explanation.append(f"The archived weather window contains {row['weather_rain_mm']:,.0f} mm of rain.")
     output = {
         "expected_kg_ha": benchmark, "lower_kg_ha": None, "upper_kg_ha": None,
         "nominal_interval_level": None, "historical_median_kg_ha": benchmark,
@@ -119,6 +171,7 @@ def prediction(request: Request):
         "information_cutoff": row["issue_date"],
         "data_quality": "District archive", "reliability": "Historical reference",
         "prediction_method": "district_historical_median", "warnings": warnings, "explanation": explanation,
+        "prediction_context": "planning_scenario" if is_scenario else "archived_season",
         "scenario_expected_kg_ha": None,
     }
     stage_path = MODELS / request.stage
@@ -136,6 +189,9 @@ def prediction(request: Request):
             data_quality="Some inputs imputed" if result["missing_features"] else "District archive",
             reliability=result["reliability"], prediction_method="evaluated_stage_model",
         )
+        if is_scenario:
+            output.update(lower_kg_ha=None, upper_kg_ha=None, nominal_interval_level=None,
+                          data_quality="Archived scenario", reliability="limited")
         for effect in result.get("local_sensitivity", []):
             label = FEATURE_LABELS.get(effect["feature"])
             change = effect["change_if_replaced_kg_ha"]

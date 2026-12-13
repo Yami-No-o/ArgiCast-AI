@@ -47,7 +47,8 @@
             </div>
             <div>
               <label for="year" data-i18n="year">Crop year</label>
-              <select id="year" name="year" required disabled></select>
+              <select id="year" name="year" aria-describedby="year-planning-hint" required disabled></select>
+              <p id="year-planning-hint" class="hint" hidden></p>
             </div>
           </div>
           <div class="field">
@@ -77,6 +78,7 @@
             <p class="detail-label" id="result-heading-label">Expected district yield</p>
             <p class="headline-number" id="expected-yield"></p>
             <p id="result-interval" class="interval" hidden></p>
+            <p id="result-planning-note" class="hint" hidden></p>
           </div>
           <dl id="result-details" class="result-details"></dl>
           <div id="result-warnings" class="message" hidden>
