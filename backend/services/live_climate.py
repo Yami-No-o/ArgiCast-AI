@@ -77,6 +77,13 @@ def _parse_noaa_psl_table(text: str) -> pd.Series:
 
 def _load_local_noaa_series(key: str) -> pd.Series:
     path = NOAA_LOCAL_FILES[key]
+    if not path.exists():
+        if key in ("oni", "mei_v2") and WEATHER_DATA_PATH.exists():
+            base = pd.read_csv(WEATHER_DATA_PATH, usecols=["date", key])
+            base["date"] = pd.to_datetime(base["date"]).dt.to_period("M").dt.to_timestamp()
+            base[key] = pd.to_numeric(base[key], errors="coerce")
+            return base.dropna(subset=[key]).set_index("date")[key].sort_index()
+        return pd.Series(dtype=float)
     df = pd.read_csv(path)
     df.columns = ["date", key]
     if key == "dmi":
