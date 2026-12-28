@@ -1,0 +1,52 @@
+{
+  "feature_columns": [
+    "month_sin",
+    "month_cos",
+    "rainfall_lag1",
+    "rainfall_lag2",
+    "rainfall_lag3",
+    "rainfall_lag12",
+    "max_temp_lag1",
+    "max_temp_lag2",
+    "max_temp_lag3",
+    "max_temp_lag12",
+    "min_temp_lag1",
+    "min_temp_lag2",
+    "min_temp_lag3",
+    "min_temp_lag12",
+    "temp_range_lag1",
+    "rainfall_roll3_mean",
+    "max_temp_roll3_mean",
+    "min_temp_roll3_mean",
+    "oni_lag1",
+    "oni_lag2",
+    "oni_lag3",
+    "oni_lag6",
+    "mei_v2_lag1",
+    "mei_v2_lag3"
+  ],
+  "feature_count": 24,
+  "required_history_months": 12,
+  "required_history_columns": [
+    "rainfall_mm",
+    "max_temp_c",
+    "min_temp_c",
+    "oni",
+    "mei_v2"
+  ],
+  "forecast_horizon": "1-month-ahead (using observations up to month t to predict month t+1)",
+  "targets": {
+    "rainfall_mm": {
+      "short_name": "rainfall",
+      "units": "mm/month"
+    },
+    "max_temp_c": {
+      "short_name": "max_temp",
+      "units": "\u00b0C"
+    },
+    "min_temp_c": {
+      "short_name": "min_temp",
+      "units": "\u00b0C"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "MAE": 0.9399,
+  "RMSE": 2.5365,
+  "R2": 0.9604,
+  "MAPE_pct": 36.55,
+  "train_time_sec": 17.41,
+  "n_eligible_crops": 39
+}

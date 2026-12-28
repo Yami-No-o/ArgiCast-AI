@@ -1,0 +1,16 @@
+{
+  "val_metrics": {
+    "MAE": 0.9159,
+    "RMSE": 2.5489,
+    "R2": 0.9586,
+    "MAPE_pct": 31.67
+  },
+  "test_metrics": {
+    "MAE": 0.8585,
+    "RMSE": 2.4322,
+    "R2": 0.9636,
+    "MAPE_pct": 37.83
+  },
+  "crops_using_specific": 17,
+  "crops_using_common": 23
+}

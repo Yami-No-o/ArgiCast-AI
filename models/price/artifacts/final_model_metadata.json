@@ -1,0 +1,27 @@
+{
+  "model_name": "RandomForestRegressor (Delta-Target P_t + dP_{t+1})",
+  "selected_hyperparameters": {
+    "n_estimators": 400,
+    "max_depth": 8,
+    "min_samples_split": 10,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt"
+  },
+  "target_variable": "AGMARKNET wholesale modal price (Rs/quintal)",
+  "forecast_horizon": "1 month ahead (t -> t+1)",
+  "units": "Rs/quintal",
+  "architecture": "Architecture B (uses historical weather, ENSO/IOD, yield, and market data directly; no predicted weather/yield)",
+  "test_period": "2025-04-01 to 2026-01-01",
+  "test_metrics": {
+    "MAE": 239.87,
+    "RMSE": 387.99,
+    "R2": 0.9635,
+    "MAPE_pct": 6.43
+  },
+  "empirical_residual_q10_q90": [
+    -332.77,
+    407.25
+  ],
+  "uncertainty_note": "Empirical 10th-90th percentile residual band from test set; uncalibrated, not a guaranteed statistical prediction interval.",
+  "n_features": 52
+}

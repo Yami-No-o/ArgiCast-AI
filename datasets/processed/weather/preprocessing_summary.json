@@ -1,0 +1,100 @@
+{
+  "output_csv": "C:\\Users\\Arya Shetty\\Desktop\\AIML Lab EL Project\\ArgiCast-AI\\datasets\\processed\\weather\\karnataka_monthly_weather.csv",
+  "rows": 432,
+  "date_start": "1990-01-01",
+  "date_end": "2025-12-01",
+  "missing_counts": {
+    "date": 0,
+    "year": 0,
+    "month": 0,
+    "rainfall_mm": 0,
+    "max_temp_c": 0,
+    "min_temp_c": 0,
+    "oni": 0,
+    "mei_v2": 0
+  },
+  "duplicate_dates": 0,
+  "spatial_masking": {
+    "rainfall": {
+      "file": "Rainfall_imdweb_5ql0wWPb.nc",
+      "group": "rain",
+      "variable": "rain",
+      "source_units": "mm/day",
+      "grid_shape": [
+        29,
+        19
+      ],
+      "lat_step_deg": 0.25,
+      "lon_step_deg": 0.25,
+      "total_grid_cells": 551,
+      "ever_valid_cells_in_file": 322,
+      "cells_inside_karnataka": 253,
+      "effective_masked_cells": 253,
+      "excluded_outside_valid_cells": 69,
+      "date_start": "1990-01-01",
+      "date_end": "2025-12-31",
+      "total_days": 13149,
+      "missing_cell_days_inside_karnataka": 0,
+      "missing_daily_series_count": 0,
+      "monthly_aggregation": "sum",
+      "output_column": "rainfall_mm",
+      "output_units": "mm/month",
+      "monthly_count": 432,
+      "monthly_missing": 0
+    },
+    "max_temp": {
+      "file": "maxTemp_imdweb_r7fuxY68.nc",
+      "group": "tmax",
+      "variable": "tmax",
+      "source_units": "C",
+      "grid_shape": [
+        8,
+        5
+      ],
+      "lat_step_deg": 1.0,
+      "lon_step_deg": 1.0,
+      "total_grid_cells": 40,
+      "ever_valid_cells_in_file": 30,
+      "cells_inside_karnataka": 17,
+      "effective_masked_cells": 17,
+      "excluded_outside_valid_cells": 13,
+      "date_start": "1990-01-01",
+      "date_end": "2025-12-31",
+      "total_days": 13149,
+      "missing_cell_days_inside_karnataka": 0,
+      "missing_daily_series_count": 0,
+      "monthly_aggregation": "mean",
+      "output_column": "max_temp_c",
+      "output_units": "\u00b0C",
+      "monthly_count": 432,
+      "monthly_missing": 0
+    },
+    "min_temp": {
+      "file": "minTemp_imdweb_HcRhUhjN.nc",
+      "group": "tmin",
+      "variable": "tmin",
+      "source_units": "C",
+      "grid_shape": [
+        8,
+        5
+      ],
+      "lat_step_deg": 1.0,
+      "lon_step_deg": 1.0,
+      "total_grid_cells": 40,
+      "ever_valid_cells_in_file": 30,
+      "cells_inside_karnataka": 17,
+      "effective_masked_cells": 17,
+      "excluded_outside_valid_cells": 13,
+      "date_start": "1990-01-01",
+      "date_end": "2025-12-31",
+      "total_days": 13149,
+      "missing_cell_days_inside_karnataka": 0,
+      "missing_daily_series_count": 0,
+      "monthly_aggregation": "mean",
+      "output_column": "min_temp_c",
+      "output_units": "\u00b0C",
+      "monthly_count": 432,
+      "monthly_missing": 0
+    }
+  }
+}

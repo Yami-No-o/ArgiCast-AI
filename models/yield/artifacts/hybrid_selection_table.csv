@@ -1,0 +1,41 @@
+crop,eligible,n_val,common_val_MAE,cs_val_MAE,common_val_RMSE,cs_val_RMSE,common_val_R2,cs_val_R2,selected_model
+Arecanut,True,71,1.5554,1.4339,2.0154,2.0063,-0.6147,-0.6001,Crop_Specific
+Arhar/Tur,True,84,0.2095,0.2041,0.2604,0.2605,0.0501,0.0492,Common
+Bajra,True,112,0.3285,0.2633,0.4337,0.4025,-0.3979,-0.2038,Crop_Specific
+Black pepper,True,44,1.2472,1.2487,1.2754,1.2833,-49.2211,-49.8454,Common
+Cardamom,True,45,0.7575,0.0612,0.9328,0.0734,-193.7534,-0.2053,Crop_Specific
+Cashewnut,True,75,0.2845,0.4127,0.3419,0.4651,0.0622,-0.7355,Common
+Castor seed,True,67,0.1856,0.1979,0.2156,0.2327,-0.2951,-0.5085,Common
+Coriander,True,52,0.3059,0.3436,0.3625,0.4317,-0.6823,-1.3854,Common
+Cowpea(Lobia),True,219,0.3595,0.117,0.4161,0.1442,-10.0076,-0.3223,Crop_Specific
+Dry chillies,True,114,0.415,0.3849,0.8512,0.8264,0.2653,0.3074,Crop_Specific
+Garlic,True,64,2.7276,2.9077,3.3847,3.5676,-1.1933,-1.4367,Common
+Ginger,True,81,6.0245,6.5858,7.6432,6.8936,-0.4674,-0.1937,Common
+Gram,True,79,0.1557,0.1738,0.1937,0.2223,-0.0199,-0.3436,Common
+Groundnut,True,161,0.2382,0.2598,0.2925,0.3354,0.3648,0.1646,Common
+Horse-gram,True,159,0.1759,0.2109,0.2448,0.2724,-0.2828,-0.5882,Common
+Jowar,True,179,0.2999,0.3356,0.4191,0.4637,0.5163,0.408,Common
+Linseed,True,43,0.3633,0.1235,0.4944,0.155,-7.3798,0.176,Crop_Specific
+Maize,True,242,0.7218,0.7443,0.9676,0.9642,-0.1372,-0.1291,Common
+Moong(Green Gram),True,145,0.431,0.0925,0.5261,0.1283,-15.1303,0.0404,Crop_Specific
+Niger seed,True,73,0.4109,0.0643,0.4325,0.1029,-21.594,-0.2785,Crop_Specific
+Onion,True,212,3.0723,3.9848,3.6418,4.5358,-0.5692,-1.4342,Common
+Other Kharif pulses,True,85,0.2049,0.2237,0.2785,0.303,-0.1981,-0.4179,Common
+Other Rabi pulses,True,64,0.1972,0.3666,0.2305,0.3976,-0.269,-2.7742,Common
+Potato,True,144,1.9849,1.8523,2.7215,2.3545,0.6073,0.7061,Crop_Specific
+Ragi,True,179,0.282,0.2372,0.372,0.3393,-0.0453,0.1303,Crop_Specific
+Rapeseed &Mustard,True,54,0.4709,0.0834,0.5014,0.1174,-22.6969,-0.3001,Crop_Specific
+Rice,True,202,0.3827,0.3664,0.5304,0.496,0.3179,0.4036,Crop_Specific
+Safflower,True,61,0.2556,0.1598,0.3365,0.2043,-0.7962,0.3379,Crop_Specific
+Sannhamp,False,50,0.5002,0.5002,0.759,0.759,-7.151,-7.151,Common
+Sesamum,True,84,0.2555,0.3265,0.3827,0.4687,-0.147,-0.72,Common
+Small millets,True,78,0.3073,0.3035,0.383,0.4285,0.0281,-0.2168,Common
+Soyabean,True,61,0.2478,0.2879,0.3304,0.3681,-0.9225,-1.3864,Common
+Sugarcane,True,81,10.6934,9.7387,14.1987,13.5881,0.3276,0.3842,Crop_Specific
+Sunflower,True,159,0.2516,0.2989,0.3854,0.424,0.4248,0.3038,Common
+Sweet potato,True,71,3.66,2.5727,4.597,3.6119,-1.0207,-0.2474,Crop_Specific
+Tapioca,True,54,2.6114,3.1685,3.2433,3.3707,-2.2728,-2.5349,Common
+Tobacco,True,61,0.2618,0.1478,0.4187,0.1829,-5.8673,-0.3108,Crop_Specific
+Turmeric,True,76,0.8381,0.9313,1.0933,1.1636,-0.405,-0.5916,Common
+Urad,True,138,0.286,0.151,0.3876,0.1814,-4.0505,-0.1062,Crop_Specific
+Wheat,True,66,0.2409,0.2404,0.2943,0.3112,0.3219,0.2413,Common

@@ -1,0 +1,74 @@
+{
+  "module": "weather",
+  "project": "ArgiCast AI",
+  "region": "Karnataka, India",
+  "frequency": "monthly",
+  "forecast_horizon_months": 1,
+  "created_at_utc": "2026-12-08T18:06:41.636260+00:00",
+  "training_date_range": [
+    "1991-01-01",
+    "2015-06-01"
+  ],
+  "validation_date_range": [
+    "2015-07-01",
+    "2020-09-01"
+  ],
+  "test_date_range": [
+    "2020-10-01",
+    "2025-12-01"
+  ],
+  "required_history_months": 12,
+  "selected_models": {
+    "rainfall_mm": {
+      "algorithm": "XGBoost",
+      "model_file": "rainfall_model.pkl",
+      "preprocessor_file": "rainfall_preprocessor.pkl",
+      "units": "mm/month",
+      "clip_non_negative": true,
+      "validation_metrics": {
+        "mae": 34.632227826948686,
+        "rmse": 47.092073512837445,
+        "r2": 0.748435918013495
+      },
+      "test_metrics": {
+        "mae": 37.796167971651094,
+        "rmse": 55.53979137350934,
+        "r2": 0.7003033309634683
+      }
+    },
+    "max_temp_c": {
+      "algorithm": "XGBoost",
+      "model_file": "max_temp_model.pkl",
+      "preprocessor_file": "max_temp_preprocessor.pkl",
+      "units": "\u00b0C",
+      "clip_non_negative": false,
+      "validation_metrics": {
+        "mae": 0.6521497875588471,
+        "rmse": 0.8295463485674074,
+        "r2": 0.9058505899016914
+      },
+      "test_metrics": {
+        "mae": 0.6209961184994558,
+        "rmse": 0.8814013402849818,
+        "r2": 0.8731538566027525
+      }
+    },
+    "min_temp_c": {
+      "algorithm": "XGBoost",
+      "model_file": "min_temp_model.pkl",
+      "preprocessor_file": "min_temp_preprocessor.pkl",
+      "units": "\u00b0C",
+      "clip_non_negative": false,
+      "validation_metrics": {
+        "mae": 0.4715277358489297,
+        "rmse": 0.6009463082958739,
+        "r2": 0.9328704964181594
+      },
+      "test_metrics": {
+        "mae": 0.5029518017700708,
+        "rmse": 0.6938924147573425,
+        "r2": 0.8910877623205473
+      }
+    }
+  }
+}
