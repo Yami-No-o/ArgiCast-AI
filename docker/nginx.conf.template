@@ -1,5 +1,6 @@
 server {
-    listen __PORT__;
+    listen 0.0.0.0:__PORT__;
+    __IPV6_LISTEN__
     server_name _;
 
     client_max_body_size 10m;

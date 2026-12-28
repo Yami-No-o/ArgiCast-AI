@@ -2,10 +2,20 @@
 set -e
 
 PORT="${PORT:-3000}"
-# Ensure Next.js internal port does not collide with nginx if PORT=3000
-sed "s/__PORT__/${PORT}/g" /app/docker/nginx.conf.template > /etc/nginx/sites-available/default
+
+if [ -f /proc/net/if_inet6 ]; then
+    IPV6_LISTEN="listen [::]:${PORT};"
+else
+    IPV6_LISTEN=""
+fi
+
+sed -e "s/__PORT__/${PORT}/g" -e "s/__IPV6_LISTEN__/${IPV6_LISTEN}/g" \
+    /app/docker/nginx.conf.template > /etc/nginx/sites-available/default
 rm -f /etc/nginx/sites-enabled/default
 ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default
+
+nginx -t
+echo "Starting nginx reverse proxy on port ${PORT} (IPv6: ${IPV6_LISTEN:-disabled})..."
 
 uvicorn backend.main:app --host 127.0.0.1 --port 8000 &
 BACKEND_PID=$!
